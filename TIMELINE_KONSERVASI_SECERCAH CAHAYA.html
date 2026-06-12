@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline Peminatan Konservasi — Angkatan Secercah Cahaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:  #1B3A2D;
+  --canopy:  #2D5A3D;
+  --moss:    #4A7C59;
+  --leaf:    #6BA368;
+  --sage:    #A8C5A0;
+  --mist:    #D6E8D0;
+  --cream:   #F5F0E8;
+  --sun:     #E8B84B;
+  --fog:     #8C8C84;
+  --white:   #FDFDF8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--forest);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 1.5rem 6rem;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, #2D5A3D88 0%, transparent 70%),
+    linear-gradient(170deg, #0D2218 0%, #1B3A2D 40%, #243D2F 100%);
+  z-index: 0;
+}
+.hero-leaves { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.leaf-dot {
+  position: absolute;
+  border-radius: 50% 0 50% 0;
+  opacity: 0;
+  animation: floatLeaf linear infinite;
+}
+@keyframes floatLeaf {
+  0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.12; }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(1); opacity: 0; }
+}
+.hero-eyebrow {
+  position: relative; z-index: 1;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--sun); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; height: 1px; width: 32px;
+  background: var(--sun); opacity: 0.5;
+}
+.hero-title {
+  position: relative; z-index: 1;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 7vw, 4.2rem);
+  font-weight: 700; line-height: 1.1;
+  color: var(--white); letter-spacing: -0.02em;
+  max-width: 820px;
+}
+.hero-title em { font-style: normal; color: var(--sun); }
+.hero-angkatan {
+  position: relative; z-index: 1;
+  margin-top: 0.7rem;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: var(--sage); letter-spacing: 0.04em; font-style: italic;
+}
+.hero-stats {
+  position: relative; z-index: 1;
+  margin-top: 2.8rem;
+  display: flex; gap: 0; flex-wrap: wrap; justify-content: center;
+}
+.stat-item {
+  text-align: center;
+  padding: 0 1.8rem;
+  border-right: 1px solid #2D5A3D66;
+}
+.stat-item:first-child { padding-left: 0; }
+.stat-item:last-child  { border-right: none; padding-right: 0; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 700; color: var(--sun); line-height: 1;
+}
+.stat-label { font-size: 10px; color: var(--sage); letter-spacing: 0.08em; margin-top: 4px; }
+.scroll-hint {
+  position: absolute; bottom: 2rem; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 9px; letter-spacing: 0.14em; color: var(--sage); text-transform: uppercase;
+  animation: bobHint 2s ease-in-out infinite;
+}
+@keyframes bobHint { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+.scroll-arrow { width: 14px; height: 14px; border-right: 1.5px solid var(--sage); border-bottom: 1.5px solid var(--sage); transform: rotate(45deg); }
+
+/* ── LEGEND BAR ── */
+.legend-bar {
+  background: #13271D;
+  border-top: 1px solid #2D5A3D44;
+  border-bottom: 1px solid #2D5A3D44;
+  padding: 0.85rem 1.5rem;
+  display: flex; flex-wrap: wrap; gap: 10px 18px;
+  align-items: center; justify-content: center;
+}
+.legend-bar-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--fog); text-transform: uppercase;
+}
+.leg { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--sage); }
+.leg-pip { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: #0D201599;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #2D5A3D44;
+  padding: 0.6rem 1rem;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-label {
+  font-size: 9px; letter-spacing: 0.1em; color: var(--fog);
+  text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+}
+.filter-btn {
+  font-size: 10px; font-weight: 500;
+  padding: 4px 11px; border-radius: 999px;
+  border: 1px solid #2D5A3D88;
+  background: transparent; color: var(--sage);
+  cursor: pointer; transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap; flex-shrink: 0;
+  touch-action: manipulation;
+}
+.filter-btn:hover { border-color: var(--moss); color: var(--white); }
+.filter-btn.active { background: var(--moss); border-color: var(--moss); color: var(--white); }
+
+/* ── CONTAINER ── */
+.container { max-width: 880px; margin: 0 auto; padding: 0 1rem; }
+
+/* ── MONTH SECTION ── */
+.month-section { padding: 3rem 0 1.5rem; }
+.month-header {
+  display: flex; align-items: center; gap: 1.2rem;
+  margin-bottom: 2rem; padding-bottom: 0.85rem;
+  border-bottom: 1px solid #2D5A3D66;
+  cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.month-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--canopy), var(--forest));
+  border: 1px solid var(--moss);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--sun);
+  flex-shrink: 0;
+}
+.month-info { flex: 1; min-width: 0; }
+.month-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+  font-weight: 600; color: var(--white);
+}
+.month-count { font-size: 11px; color: var(--sage); margin-top: 1px; }
+.month-toggle { color: var(--sage); font-size: 20px; transition: transform 0.3s; flex-shrink: 0; }
+.month-section.open .month-toggle { transform: rotate(180deg); }
+.month-body { display: none; }
+.month-section.open .month-body { display: block; }
+
+/* ── WEEK GROUP ── */
+.week-group { margin-bottom: 1rem; }
+.week-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 2px;
+  cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.week-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--fog); white-space: nowrap;
+}
+.week-line { flex: 1; height: 1px; background: #2D5A3D44; }
+.week-chevron { font-size: 11px; color: var(--fog); transition: transform 0.22s; }
+.week-group.open .week-chevron { transform: rotate(180deg); }
+.week-items { display: none; }
+.week-group.open .week-items { display: flex; flex-direction: column; }
+
+/* ── TIMELINE ITEM ── */
+.tl-item { display: flex; position: relative; }
+.tl-item[data-hidden="true"] { display: none; }
+
+.tl-spine {
+  width: 40px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+  position: relative;
+}
+.spine-track {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 1px; background: #2D5A3D55; transform: translateX(-50%);
+}
+.tl-item:first-child .spine-track { top: 20px; }
+.tl-item:last-child  .spine-track { bottom: calc(100% - 20px); }
+.tl-item:only-child  .spine-track { display: none; }
+.spine-node {
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 2px solid var(--canopy);
+  margin-top: 15px; z-index: 1; flex-shrink: 0;
+  transition: transform 0.18s;
+}
+.tl-item:hover .spine-node { transform: scale(1.35); }
+
+/* ── CARD ── */
+.tl-card {
+  flex: 1;
+  background: #13271D;
+  border: 1px solid #2D5A3D55;
+  border-radius: 12px;
+  margin: 4px 0 4px 2px;
+  overflow: hidden;
+  transition: border-color 0.18s, background 0.18s;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tl-card:hover  { border-color: var(--moss); background: #182E22; }
+.tl-card.expanded { border-color: var(--leaf); background: #182E22; }
+
+.card-main {
+  padding: 12px 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.card-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--moss);
+  min-width: 24px; text-align: right; line-height: 1.1; padding-top: 1px;
+  flex-shrink: 0;
+}
+.card-body { flex: 1; min-width: 0; }
+.card-name {
+  font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.45;
+  margin-bottom: 5px;
+}
+.card-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.card-date { font-size: 10px; color: var(--sage); }
+.card-badge {
+  font-size: 9px; font-weight: 600; padding: 2px 8px;
+  border-radius: 999px; letter-spacing: 0.04em; flex-shrink: 0;
+  white-space: nowrap;
+}
+.card-arrow {
+  font-size: 15px; color: var(--moss);
+  transition: transform 0.22s; margin-top: 2px; flex-shrink: 0;
+}
+.tl-card.expanded .card-arrow { transform: rotate(90deg); }
+
+.card-detail {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.22s;
+  opacity: 0;
+}
+.card-detail.open { max-height: 500px; opacity: 1; }
+
+.detail-inner {
+  border-top: 1px solid #2D5A3D44;
+  padding: 14px 14px 16px 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px;
+}
+.detail-block label {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--fog); display: block; margin-bottom: 4px;
+}
+.detail-block p { font-size: 12px; color: var(--mist); line-height: 1.55; }
+
+/* ── JEDA CARD ── */
+.jeda-wrap { flex: 1; margin: 4px 0 4px 2px; }
+.jeda-card {
+  background: #0F1F16;
+  border: 1px dashed #2D5A3D88;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.jeda-icon { font-size: 1.2rem; flex-shrink: 0; }
+.jeda-name { font-size: 12px; font-weight: 500; color: var(--fog); }
+.jeda-date { font-size: 10px; color: #4A4A42; margin-top: 2px; }
+.jeda-desc { font-size: 10px; color: #4A4A42; font-style: italic; margin-top: 1px; }
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid #2D5A3D44;
+  padding: 3rem 1.5rem 4rem;
+  text-align: center;
+}
+.footer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: var(--sage); margin-bottom: 0.4rem;
+}
+.footer-sub { font-size: 11px; color: var(--fog); }
+
+/* ── MOBILE OVERRIDES ── */
+@media (max-width: 480px) {
+  .hero { padding: 4rem 1.2rem 5rem; }
+  .hero-stats { gap: 0; }
+  .stat-item { padding: 0 1.1rem; }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child  { padding-right: 0; }
+
+  .legend-bar { padding: 0.75rem 1rem; gap: 8px 12px; justify-content: flex-start; }
+
+  .month-section { padding: 2.2rem 0 1rem; }
+  .month-icon { width: 40px; height: 40px; font-size: 1rem; border-radius: 10px; }
+
+  .tl-spine { width: 32px; }
+  .card-main { padding: 11px 12px; gap: 8px; }
+  .card-num { font-size: 1rem; min-width: 20px; }
+  .card-name { font-size: 12px; }
+
+  .detail-inner { grid-template-columns: 1fr; gap: 10px; padding: 12px 12px 14px; }
+
+  .filter-bar { padding: 0.5rem 0.75rem; gap: 5px; flex-wrap: nowrap; }
+}
+
+/* ── TABLET ── */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero { padding: 4.5rem 2rem 5.5rem; }
+  .container { padding: 0 1.25rem; }
+  .detail-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── DESKTOP ── */
+@media (min-width: 769px) {
+  .container { padding: 0 2rem; }
+  .tl-spine { width: 48px; }
+  .card-main { padding: 14px 18px; gap: 14px; }
+  .card-name { font-size: 14px; }
+  .card-num { font-size: 1.3rem; min-width: 28px; }
+  .detail-inner { padding: 16px 18px 18px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-leaves" id="heroLeaves"></div>
+
+  <div class="hero-eyebrow">
+    <span></span>Divisi Konservasi<span></span>
+  </div>
+
+  <h1 class="hero-title">
+    Timeline Peminatan<br><em>Konservasi</em>
+  </h1>
+  <p class="hero-angkatan">Angkatan Secercah Cahaya</p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">19</div>
+      <div class="stat-label">Kegiatan</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Bulan</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Kategori</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">ROP Final</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Gulir ke bawah</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- ══ LEGEND ══ -->
+<div class="legend-bar">
+  <span class="legend-bar-label">Kategori :</span>
+  <div class="leg"><div class="leg-pip" style="background:#2563AB"></div>Diskusi</div>
+  <div class="leg"><div class="leg-pip" style="background:#15803D"></div>Pemateri</div>
+  <div class="leg"><div class="leg-pip" style="background:#B45309"></div>Penugasan</div>
+  <div class="leg"><div class="leg-pip" style="background:#7C3AED"></div>Bedah Film</div>
+  <div class="leg"><div class="leg-pip" style="background:#DC2626"></div>Evaluasi</div>
+  <div class="leg"><div class="leg-pip" style="background:#0F766E"></div>Praktik</div>
+  <div class="leg"><div class="leg-pip" style="background:#4A7C59"></div>Operasional</div>
+</div>
+
+<!-- ══ FILTER ══ -->
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-filter="all">Semua</button>
+  <button class="filter-btn" data-filter="diskusi">Diskusi</button>
+  <button class="filter-btn" data-filter="materi">Pemateri</button>
+  <button class="filter-btn" data-filter="penugasan">Penugasan</button>
+  <button class="filter-btn" data-filter="film">Bedah Film</button>
+  <button class="filter-btn" data-filter="evaluasi">Evaluasi</button>
+  <button class="filter-btn" data-filter="praktik">Praktik</button>
+  <button class="filter-btn" data-filter="operasional">Operasional</button>
+</div>
+
+<!-- ══ TIMELINE ══ -->
+<div class="container">
+
+  <!-- ═ JUNI ═ -->
+  <div class="month-section open" id="month-juni">
+    <div class="month-header" onclick="toggleMonth('month-juni')">
+      <div class="month-icon">VI</div>
+      <div class="month-info">
+        <div class="month-name">Juni 2026</div>
+        <div class="month-count">2 kegiatan · Minggu ke-4</div>
+      </div>
+      <div class="month-toggle">▾</div>
+    </div>
+    <div class="month-body">
+
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-4 Juni (21–28 Jun)</div>
+          <div class="week-line"></div>
+          <div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="diskusi">
+            <div class="tl-spine">
+              <div class="spine-track"></div>
+              <div class="spine-node" style="background:#2563AB;border-color:#2563AB"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">01</div>
+                <div class="card-body">
+                  <div class="card-name">Diskusi Santai #1 &amp; Konservasi Dasar #1</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 21 Juni 2026</span>
+                    <span class="card-badge" style="background:#1E3A5F;color:#93C5FD">Diskusi &amp; Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Pengenalan program dan dasar konservasi</p></div>
+                <div class="detail-block"><label>Output</label><p>Kesepakatan program dan pemahaman dasar konservasi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="diskusi">
+            <div class="tl-spine">
+              <div class="spine-track"></div>
+              <div class="spine-node" style="background:#2563AB;border-color:#2563AB"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">02</div>
+                <div class="card-body">
+                  <div class="card-name">Diskusi Santai #2 &amp; Konservasi Dasar #2</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 28 Juni 2026</span>
+                    <span class="card-badge" style="background:#1E3A5F;color:#93C5FD">Diskusi &amp; Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Memahami ekosistem dan ancaman biodiversitas</p></div>
+                <div class="detail-block"><label>Output</label><p>Ringkasan materi dan hasil diskusi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═ JULI ═ -->
+  <div class="month-section open" id="month-juli">
+    <div class="month-header" onclick="toggleMonth('month-juli')">
+      <div class="month-icon">VII</div>
+      <div class="month-info">
+        <div class="month-name">Juli 2026</div>
+        <div class="month-count">8 kegiatan · Minggu ke-1 hingga ke-5</div>
+      </div>
+      <div class="month-toggle">▾</div>
+    </div>
+    <div class="month-body">
+
+      <!-- Minggu 1 -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-1 Juli (1–6 Jul)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="materi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#15803D;border-color:#15803D"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">03</div>
+                <div class="card-body">
+                  <div class="card-name">Materi Konservasi Lanjutan</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 5 Juli 2026</span>
+                    <span class="card-badge" style="background:#14532D;color:#86EFAC">Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Pendalaman konsep konservasi</p></div>
+                <div class="detail-block"><label>Output</label><p>Ringkasan materi lanjutan</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="penugasan">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#B45309;border-color:#B45309"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">04</div>
+                <div class="card-body">
+                  <div class="card-name">Penugasan Lembar Kerja Isu Lingkungan</div>
+                  <div class="card-meta">
+                    <span class="card-date">4–11 Juli 2026</span>
+                    <span class="card-badge" style="background:#431407;color:#FED7AA">Penugasan</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Mengidentifikasi isu lingkungan berdasarkan materi yang telah diberikan</p></div>
+                <div class="detail-block"><label>Output</label><p>Lembar kerja dan analisis isu lingkungan</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 2 -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-2 Juli (7–13 Jul)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="film">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#7C3AED;border-color:#7C3AED"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">05</div>
+                <div class="card-body">
+                  <div class="card-name">Bedah Film Lingkungan #1</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 12 Juli 2026</span>
+                    <span class="card-badge" style="background:#2E1065;color:#DDD6FE">Bedah Film</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Meningkatkan kemampuan analisis isu lingkungan</p></div>
+                <div class="detail-block"><label>Output</label><p>Resume dan hasil diskusi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="materi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#15803D;border-color:#15803D"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">06</div>
+                <div class="card-body">
+                  <div class="card-name">Teknik Penelitian Air #1</div>
+                  <div class="card-meta">
+                    <span class="card-date">Selasa, 14 Juli 2026</span>
+                    <span class="card-badge" style="background:#14532D;color:#86EFAC">Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Mengenalkan metode penelitian kualitas air</p></div>
+                <div class="detail-block"><label>Output</label><p>Draft metode penelitian air</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 3 -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-3 Juli (14–20 Jul)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="diskusi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#2563AB;border-color:#2563AB"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">07</div>
+                <div class="card-body">
+                  <div class="card-name">Diskusi Santai #3</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 19 Juli 2026</span>
+                    <span class="card-badge" style="background:#1E3A5F;color:#93C5FD">Diskusi</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Refleksi pembelajaran dan pembahasan tugas peserta</p></div>
+                <div class="detail-block"><label>Output</label><p>Catatan evaluasi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 4 -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-4 Juli (21–27 Jul)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="materi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#15803D;border-color:#15803D"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">08</div>
+                <div class="card-body">
+                  <div class="card-name">Teknik Penelitian Biodiversitas #1</div>
+                  <div class="card-meta">
+                    <span class="card-date">Rabu, 22 Juli 2026</span>
+                    <span class="card-badge" style="background:#14532D;color:#86EFAC">Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Mengenalkan metode survei biodiversitas</p></div>
+                <div class="detail-block"><label>Output</label><p>Draft metode survei</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="film">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#7C3AED;border-color:#7C3AED"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">09</div>
+                <div class="card-body">
+                  <div class="card-name">Bedah Film Lingkungan #2</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 26 Juli 2026</span>
+                    <span class="card-badge" style="background:#2E1065;color:#DDD6FE">Bedah Film</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Analisis isu biodiversitas dan konservasi</p></div>
+                <div class="detail-block"><label>Output</label><p>Resume dan hasil diskusi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 5 -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-5 Juli (28–31 Jul)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="evaluasi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#DC2626;border-color:#DC2626"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">10</div>
+                <div class="card-body">
+                  <div class="card-name">Evaluasi dan Penguatan Materi Dasar Konservasi</div>
+                  <div class="card-meta">
+                    <span class="card-date">Rabu, 29 Juli 2026</span>
+                    <span class="card-badge" style="background:#450A0A;color:#FCA5A5">Evaluasi &amp; Praktik</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Mengukur pemahaman peserta terhadap seluruh materi dasar</p></div>
+                <div class="detail-block"><label>Output</label><p>Hasil evaluasi dan rekomendasi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═ AGUSTUS ═ -->
+  <div class="month-section open" id="month-agustus">
+    <div class="month-header" onclick="toggleMonth('month-agustus')">
+      <div class="month-icon">VIII</div>
+      <div class="month-info">
+        <div class="month-name">Agustus 2026</div>
+        <div class="month-count">1 kegiatan + masa jeda program</div>
+      </div>
+      <div class="month-toggle">▾</div>
+    </div>
+    <div class="month-body">
+
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-1 Agustus (1 Agu)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="praktik">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#0F766E;border-color:#0F766E"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">11</div>
+                <div class="card-body">
+                  <div class="card-name">Praktik Mini Penelitian Air dan Biodiversitas</div>
+                  <div class="card-meta">
+                    <span class="card-date">Sabtu, 1 Agustus 2026</span>
+                    <span class="card-badge" style="background:#042F2E;color:#99F6E4">Praktik Lapangan</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Menerapkan metode penelitian sederhana di lapangan</p></div>
+                <div class="detail-block"><label>Output</label><p>Data lapangan dan laporan singkat</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">2–31 Agustus · Masa Jeda Program</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="all">
+            <div class="tl-spine">
+              <div class="spine-track"></div>
+              <div class="spine-node" style="background:#4A4A42;border-color:#4A4A42;border-style:dashed"></div>
+            </div>
+            <div class="jeda-wrap">
+              <div class="jeda-card">
+                <div class="jeda-icon">🌿</div>
+                <div>
+                  <div class="jeda-name">Masa Jeda Program</div>
+                  <div class="jeda-date">2–31 Agustus 2026</div>
+                  <div class="jeda-desc">Pendalaman materi &amp; penyempurnaan tugas · Output: Tugas yang telah direvisi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═ SEPTEMBER – OKTOBER ═ -->
+  <div class="month-section open" id="month-sept">
+    <div class="month-header" onclick="toggleMonth('month-sept')">
+      <div class="month-icon">IX</div>
+      <div class="month-info">
+        <div class="month-name">September – Oktober 2026</div>
+        <div class="month-count">8 kegiatan · Puncak operasional</div>
+      </div>
+      <div class="month-toggle">▾</div>
+    </div>
+    <div class="month-body">
+
+      <!-- Minggu 1 Sept -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-1 September (1–7 Sep)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="materi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#15803D;border-color:#15803D"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">12</div>
+                <div class="card-body">
+                  <div class="card-name">Teknik Penelitian Air #2</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 6 September 2026</span>
+                    <span class="card-badge" style="background:#14532D;color:#86EFAC">Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Teknik sampling dan desain penelitian air</p></div>
+                <div class="detail-block"><label>Output</label><p>Simulasi penelitian</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="materi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#15803D;border-color:#15803D"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">13</div>
+                <div class="card-body">
+                  <div class="card-name">Teknik Penelitian Biodiversitas #2</div>
+                  <div class="card-meta">
+                    <span class="card-date">Rabu, 9 September 2026</span>
+                    <span class="card-badge" style="background:#14532D;color:#86EFAC">Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Analisis dan pengolahan data biodiversitas</p></div>
+                <div class="detail-block"><label>Output</label><p>Latihan pengolahan data</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 2 Sept -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-2 September (8–14 Sep)</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="materi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#15803D;border-color:#15803D"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">14</div>
+                <div class="card-body">
+                  <div class="card-name">Teknik Penelitian Karbon #1 &amp; #2</div>
+                  <div class="card-meta">
+                    <span class="card-date">Minggu, 13 September 2026</span>
+                    <span class="card-badge" style="background:#14532D;color:#86EFAC">Pemateri</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Memahami konsep dan pengukuran karbon</p></div>
+                <div class="detail-block"><label>Output</label><p>Simulasi perhitungan karbon</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="evaluasi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#DC2626;border-color:#DC2626"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">15</div>
+                <div class="card-body">
+                  <div class="card-name">Bedah Film Lingkungan #3 &amp; Evaluasi Akhir Pembelajaran</div>
+                  <div class="card-meta">
+                    <span class="card-date">Rabu, 16 September 2026</span>
+                    <span class="card-badge" style="background:#450A0A;color:#FCA5A5">Bedah Film &amp; Evaluasi</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Refleksi akhir dan penguatan kesiapan operasional</p></div>
+                <div class="detail-block"><label>Output</label><p>Evaluasi akhir peserta</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 3 Sept – Puncak Operasional -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-3 September (15–21 Sep) · Puncak Operasional</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="operasional">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#4A7C59;border-color:#4A7C59"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">16</div>
+                <div class="card-body">
+                  <div class="card-name">Penyusunan ROP Operasional Divisi Konservasi</div>
+                  <div class="card-meta">
+                    <span class="card-date">Kamis–Minggu, 17–20 September 2026</span>
+                    <span class="card-badge" style="background:#0D2218;color:#A8C5A0">Operasional</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Menyusun rencana operasional berdasarkan seluruh materi dan hasil pembelajaran</p></div>
+                <div class="detail-block"><label>Output</label><p>Draft ROP Operasional</p></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div class="tl-item" data-cat="operasional">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#4A7C59;border-color:#4A7C59"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">17</div>
+                <div class="card-body">
+                  <div class="card-name">Presentasi dan Pengesahan ROP Operasional</div>
+                  <div class="card-meta">
+                    <span class="card-date">Senin, 21 September 2026</span>
+                    <span class="card-badge" style="background:#0D2218;color:#A8C5A0">Operasional</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Mempresentasikan serta menyempurnakan rencana operasional</p></div>
+                <div class="detail-block"><label>Output</label><p>Dokumen ROP Final</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minggu 4 Sept – Lapangan -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">Minggu ke-4 September (22–28 Sep) · Lapangan</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="operasional">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#1B3A2D;border-color:#6BA368"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)" style="border-color:var(--moss)">
+              <div class="card-main">
+                <div class="card-num" style="color:var(--sun)">18</div>
+                <div class="card-body">
+                  <div class="card-name" style="color:var(--sun)">Operasional Utama Divisi Konservasi</div>
+                  <div class="card-meta">
+                    <span class="card-date">Sabtu–Senin, 26–28 September 2026</span>
+                    <span class="card-badge" style="background:#2D5A3D;color:#D6E8D0;border:1px solid var(--moss)">Operasional Lapangan</span>
+                  </div>
+                </div>
+                <div class="card-arrow" style="color:var(--sun)">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Implementasi kegiatan konservasi sesuai ROP yang telah disahkan</p></div>
+                <div class="detail-block"><label>Output</label><p>Data lapangan, dokumentasi, dan hasil kegiatan</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Pasca Operasional -->
+      <div class="week-group open">
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-label">29 Sep – 5 Okt · Pasca Operasional</div>
+          <div class="week-line"></div><div class="week-chevron">▾</div>
+        </div>
+        <div class="week-items">
+
+          <div class="tl-item" data-cat="evaluasi">
+            <div class="tl-spine"><div class="spine-track"></div>
+              <div class="spine-node" style="background:#DC2626;border-color:#DC2626"></div>
+            </div>
+            <div class="tl-card" onclick="toggleCard(this)">
+              <div class="card-main">
+                <div class="card-num">19</div>
+                <div class="card-body">
+                  <div class="card-name">Pasca Operasional dan Penyusunan LPJ</div>
+                  <div class="card-meta">
+                    <span class="card-date">29 September – 5 Oktober 2026</span>
+                    <span class="card-badge" style="background:#450A0A;color:#FCA5A5">Evaluasi &amp; Administrasi</span>
+                  </div>
+                </div>
+                <div class="card-arrow">›</div>
+              </div>
+              <div class="card-detail"><div class="detail-inner">
+                <div class="detail-block"><label>Tujuan</label><p>Menyusun LPJ, mengolah data, dan menyelesaikan seluruh output kegiatan</p></div>
+                <div class="detail-block"><label>Output</label><p>LPJ, laporan hasil kegiatan, dokumentasi, dan output konservasi</p></div>
+              </div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-title">Angkatan Secercah Cahaya</div>
+  <div class="footer-sub">Peminatan Konservasi · Juni – Oktober 2026</div>
+  <div style="margin-top:1.5rem;font-size:10px;color:#2D5A3D;letter-spacing:0.2em">✦ ✦ ✦</div>
+</footer>
+
+<script>
+/* ── Leaf particles ── */
+(function(){
+  const wrap = document.getElementById('heroLeaves');
+  const colors = ['#4A7C59','#6BA368','#2D5A3D','#A8C5A0','#E8B84B'];
+  for(let i = 0; i < 24; i++){
+    const d = document.createElement('div');
+    d.className = 'leaf-dot';
+    const s = 4 + Math.random() * 9;
+    d.style.cssText = [
+      'width:' + s + 'px',
+      'height:' + s + 'px',
+      'left:' + (Math.random() * 100) + '%',
+      'bottom:' + (Math.random() * -20) + '%',
+      'background:' + colors[Math.floor(Math.random() * colors.length)],
+      'animation-duration:' + (9 + Math.random() * 14) + 's',
+      'animation-delay:' + (Math.random() * 14) + 's'
+    ].join(';');
+    wrap.appendChild(d);
+  }
+})();
+
+/* ── Month toggle ── */
+function toggleMonth(id){
+  document.getElementById(id).classList.toggle('open');
+}
+
+/* ── Week toggle ── */
+function toggleWeek(el){
+  el.classList.toggle('open');
+}
+
+/* ── Card toggle ── */
+function toggleCard(card){
+  const isOpen = card.classList.contains('expanded');
+  document.querySelectorAll('.tl-card.expanded').forEach(c => {
+    c.classList.remove('expanded');
+    c.querySelector('.card-detail').classList.remove('open');
+  });
+  if(!isOpen){
+    card.classList.add('expanded');
+    card.querySelector('.card-detail').classList.add('open');
+  }
+}
+
+/* ── Filter ── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    document.querySelectorAll('.tl-item').forEach(item => {
+      item.dataset.hidden = (f === 'all' || item.dataset.cat === f) ? 'false' : 'true';
+    });
+    document.querySelectorAll('.week-group').forEach(wg => {
+      const vis = wg.querySelectorAll('.tl-item:not([data-hidden="true"])').length;
+      wg.style.display = vis === 0 ? 'none' : '';
+    });
+    document.querySelectorAll('.month-section').forEach(ms => {
+      const vis = ms.querySelectorAll('.tl-item:not([data-hidden="true"])').length;
+      ms.style.display = vis === 0 ? 'none' : '';
+    });
+  });
+});
+</script>
+</body>
+</html>
